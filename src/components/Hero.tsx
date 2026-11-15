@@ -8,6 +8,12 @@ interface HeroProps {
   title: string;
   subtitle: string;
   imageSrc?: string;
+  /** @deprecated No longer rendered — this image is purely decorative
+   * (a 50%-opacity full-bleed graphic behind a gradient, with the real
+   * heading rendered as the <h1> below it) and now always gets alt="".
+   * Previously every call site passed text that duplicated the adjacent
+   * <h1>, which screen readers announced twice. Kept as an optional prop
+   * only so existing call sites don't need to be touched. */
   imageAlt?: string;
   ctaButton?: {
     href: string;
@@ -19,7 +25,6 @@ export default function Hero({
   title,
   subtitle,
   imageSrc = "/images/brand/hero-graphic.webp",
-  imageAlt = "Hero background",
   ctaButton,
 }: HeroProps) {
   return (
@@ -29,7 +34,7 @@ export default function Hero({
         <div className="relative w-full h-full">
           <Image
             src={imageSrc}
-            alt={imageAlt}
+            alt=""
             fill
             className="object-cover opacity-50"
             priority

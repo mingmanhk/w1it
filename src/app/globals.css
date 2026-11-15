@@ -15,7 +15,10 @@
   --surface-2: #f1f5f9;
   --fg: #050816;
   --fg-muted: #4a5568;
-  --fg-subtle: #64748b;
+  /* slate-600, not slate-500: #64748b only hit ~4.3:1 on --surface-2
+     (#f1f5f9), below the 4.5:1 AA threshold for normal text. #475569
+     clears 7:1+ against every light-mode surface this token is used on. */
+  --fg-subtle: #475569;
   --line: #e2e8f0;
 }
 

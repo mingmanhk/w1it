@@ -1,13 +1,6 @@
-
-import axios from 'axios';
-
 const BING_URL_SUBMISSION_API_KEY = process.env.BING_URL_SUBMISSION_API_KEY;
 const BING_CONTENT_SUBMISSION_API_KEY = process.env.BING_CONTENT_SUBMISSION_API_KEY;
 const BING_API_URL = 'https://ssl.bing.com/webmaster/api.svc/json';
-
-interface BingSubmitUrlResponse {
-  d: null;
-}
 
 export async function submitUrlToBing(siteUrl: string, pageUrl: string): Promise<boolean> {
   if (!BING_URL_SUBMISSION_API_KEY) {
@@ -16,24 +9,21 @@ export async function submitUrlToBing(siteUrl: string, pageUrl: string): Promise
   }
 
   try {
-    const response = await axios.post<BingSubmitUrlResponse>(
+    const response = await fetch(
       `${BING_API_URL}/SubmitUrl?apikey=${BING_URL_SUBMISSION_API_KEY}`,
       {
-        siteUrl,
-        url: pageUrl,
-      },
-      {
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ siteUrl, url: pageUrl }),
       }
     );
 
-    if (response.status === 200) {
+    if (response.ok) {
       console.log(`Successfully submitted URL to Bing: ${pageUrl}`);
       return true;
     } else {
-      console.error(`Failed to submit URL to Bing. Status: ${response.status}`, response.data);
+      const body = await response.text().catch(() => '');
+      console.error(`Failed to submit URL to Bing. Status: ${response.status}`, body);
       return false;
     }
   } catch (error) {
@@ -43,37 +33,37 @@ export async function submitUrlToBing(siteUrl: string, pageUrl: string): Promise
 }
 
 interface BingContentSubmissionPayload {
-    siteUrl: string;
-    url: string;
-    httpMessage: string;
+  siteUrl: string;
+  url: string;
+  httpMessage: string;
 }
 
 export async function submitContentToBing(payload: BingContentSubmissionPayload): Promise<boolean> {
-    if (!BING_CONTENT_SUBMISSION_API_KEY) {
-        console.error('Bing Content Submission API key is not configured.');
-        return false;
-    }
+  if (!BING_CONTENT_SUBMISSION_API_KEY) {
+    console.error('Bing Content Submission API key is not configured.');
+    return false;
+  }
 
-    try {
-        const response = await axios.post(
-            `${BING_API_URL}/SubmitContent?apikey=${BING_CONTENT_SUBMISSION_API_KEY}`,
-            payload,
-            {
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-            }
-        );
+  try {
+    const response = await fetch(
+      `${BING_API_URL}/SubmitContent?apikey=${BING_CONTENT_SUBMISSION_API_KEY}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      }
+    );
 
-        if (response.status === 200) {
-            console.log(`Successfully submitted content to Bing for URL: ${payload.url}`);
-            return true;
-        } else {
-            console.error(`Failed to submit content to Bing. Status: ${response.status}`, response.data);
-            return false;
-        }
-    } catch (error) {
-        console.error('Error submitting content to Bing:', error);
-        return false;
+    if (response.ok) {
+      console.log(`Successfully submitted content to Bing for URL: ${payload.url}`);
+      return true;
+    } else {
+      const body = await response.text().catch(() => '');
+      console.error(`Failed to submit content to Bing. Status: ${response.status}`, body);
+      return false;
     }
+  } catch (error) {
+    console.error('Error submitting content to Bing:', error);
+    return false;
+  }
 }

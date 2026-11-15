@@ -175,11 +175,13 @@ export default function Footer() {
                 {dict.footer.connectHeading}
               </h4>
               <div className="flex gap-4">
+                {/* p-2 -m-2 pads the tap target to the WCAG 2.2 24x24px
+                    minimum without shifting the visible icon position. */}
                 <a
                   href="https://www.linkedin.com/in/mingmanhk/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D9D9D9] hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center p-2 -m-2 text-[#D9D9D9] hover:text-white transition-colors"
                   aria-label="LinkedIn"
                 >
                   <Linkedin size={20} strokeWidth={2} />
@@ -188,7 +190,7 @@ export default function Footer() {
                   href="https://github.com/mingmanhk"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#D9D9D9] hover:text-white transition-colors"
+                  className="inline-flex items-center justify-center p-2 -m-2 text-[#D9D9D9] hover:text-white transition-colors"
                   aria-label="GitHub"
                 >
                   <Github size={20} strokeWidth={2} />

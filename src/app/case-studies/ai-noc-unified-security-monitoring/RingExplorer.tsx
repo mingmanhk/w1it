@@ -43,6 +43,38 @@ const RINGS = [
 export default function RingExplorer() {
   const [activeId, setActiveId] = useState(RINGS[4].id);
   const active = RINGS.find((r) => r.id === activeId) ?? RINGS[0];
+  const activeIndex = RINGS.findIndex((r) => r.id === activeId);
+
+  // Previously a tablist/tab pair with no aria-controls linking each tab to
+  // its panel, no role="tabpanel" on the content, and no arrow-key support
+  // (the WAI-ARIA Tabs pattern requires Left/Right/Home/End to move both
+  // focus and selection between tabs without Tab-cycling through each one).
+  const focusTab = (index: number) => {
+    const id = RINGS[(index + RINGS.length) % RINGS.length].id;
+    setActiveId(id);
+    document.getElementById(`ring-tab-${id}`)?.focus();
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    switch (e.key) {
+      case 'ArrowRight':
+        e.preventDefault();
+        focusTab(activeIndex + 1);
+        break;
+      case 'ArrowLeft':
+        e.preventDefault();
+        focusTab(activeIndex - 1);
+        break;
+      case 'Home':
+        e.preventDefault();
+        focusTab(0);
+        break;
+      case 'End':
+        e.preventDefault();
+        focusTab(RINGS.length - 1);
+        break;
+    }
+  };
 
   return (
     <div className="bg-surface-1 rounded-lg p-6">
@@ -50,15 +82,19 @@ export default function RingExplorer() {
         className="flex flex-wrap gap-2 mb-6"
         role="tablist"
         aria-label="Security baseline rings"
+        onKeyDown={handleKeyDown}
       >
         {RINGS.map((r) => (
           <button
             key={r.id}
+            id={`ring-tab-${r.id}`}
             type="button"
             role="tab"
             aria-selected={activeId === r.id}
+            aria-controls={`ring-panel-${r.id}`}
+            tabIndex={activeId === r.id ? 0 : -1}
             onClick={() => setActiveId(r.id)}
-            className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${
+            className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2968D8] focus-visible:ring-offset-2 ${
               activeId === r.id
                 ? 'bg-brand-blue text-white border-brand-blue'
                 : 'border-line text-fg-muted hover:border-brand-blue hover:text-fg'
@@ -68,7 +104,13 @@ export default function RingExplorer() {
           </button>
         ))}
       </div>
-      <div key={active.id}>
+      <div
+        key={active.id}
+        id={`ring-panel-${active.id}`}
+        role="tabpanel"
+        aria-labelledby={`ring-tab-${active.id}`}
+        tabIndex={0}
+      >
         <h3 className="text-lg font-semibold mb-2">
           {active.label}: {active.tool}
         </h3>

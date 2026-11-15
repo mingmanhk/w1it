@@ -3,7 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { Analytics } from "@vercel/analytics/react";
+import AnalyticsGate from "@/components/AnalyticsGate";
 import ThemeProvider from "@/components/ThemeProvider";
 import LanguageProvider from "@/components/LanguageProvider";
 import ScrollProgress from "@/components/ScrollProgress";
@@ -125,9 +125,13 @@ export default function RootLayout({
       <body className={`${inter.className} antialiased bg-surface-0 text-fg`}>
         <ThemeProvider>
           <LanguageProvider>
+            {/* Previously relied only on focus:shadow-lg; against a white
+                page background in light mode the white skip-link box had
+                no visible edge when focused. A visible border + ring fixes
+                that without changing its position in tab order. */}
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-surface-0 focus:text-fg focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg"
+              className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:bg-surface-0 focus:text-fg focus:px-4 focus:py-2 focus:rounded-md focus:border-2 focus:border-[#2968D8] focus:ring-2 focus:ring-[#2968D8] focus:ring-offset-2 focus:shadow-lg"
             >
               Skip to main content
             </a>
@@ -140,7 +144,7 @@ export default function RootLayout({
             <SiteSearch />
           </LanguageProvider>
         </ThemeProvider>
-        <Analytics />
+        <AnalyticsGate />
       </body>
     </html>
   );

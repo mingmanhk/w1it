@@ -2,7 +2,10 @@ import { NextRequest, NextResponse } from 'next/server';
 import { submitUrlToIndexNow, submitBatchToIndexNow } from '@/lib/indexnow';
 import { isOwnSiteUrl, requireApiSecret } from '@/lib/api-security';
 
-export const runtime = 'edge';
+// Edge Runtime is deprecated/not recommended on Vercel; the default
+// Node.js runtime (Fluid Compute) runs in the same regions at the same
+// price with full Node.js API support, so there's no reason to opt into
+// Edge's restricted runtime here.
 
 /**
  * POST /api/indexnow

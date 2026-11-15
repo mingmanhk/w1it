@@ -60,7 +60,7 @@ export default function BlogPost() {
           
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <div className="bg-surface-1 p-6 rounded-lg">
-              <h3 className="text-xl font-semibold mb-4">Project Overview</h3>
+              <h2 className="text-xl font-semibold mb-4">Project Overview</h2>
               <ul className="space-y-3">
                 <li className="flex justify-between">
                   <span className="font-medium">Client:</span>
@@ -86,7 +86,7 @@ export default function BlogPost() {
             </div>
             
             <div className="bg-green-50 p-6 rounded-lg">
-              <h3 className="text-xl font-semibold mb-4">Key Results</h3>
+              <h2 className="text-xl font-semibold mb-4">Key Results</h2>
               <ul className="space-y-3">
                 <li className="flex justify-between">
                   <span className="font-medium">Backup Complexity:</span>

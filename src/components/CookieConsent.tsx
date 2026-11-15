@@ -13,15 +13,17 @@ export default function CookieConsent() {
     }
   }, []);
 
-  const acceptConsent = () => {
-    localStorage.setItem("cookie-consent", "accepted");
+  // Notifies AnalyticsGate so it can mount/unmount @vercel/analytics
+  // immediately, without a reload. Previously nothing listened for this
+  // choice at all, so declining had no actual effect on analytics loading.
+  const setConsent = (status: "accepted" | "declined") => {
+    localStorage.setItem("cookie-consent", status);
+    window.dispatchEvent(new CustomEvent("cookie-consent-changed", { detail: status }));
     setShowConsent(false);
   };
 
-  const declineConsent = () => {
-    localStorage.setItem("cookie-consent", "declined");
-    setShowConsent(false);
-  };
+  const acceptConsent = () => setConsent("accepted");
+  const declineConsent = () => setConsent("declined");
 
   if (!showConsent) return null;
 
