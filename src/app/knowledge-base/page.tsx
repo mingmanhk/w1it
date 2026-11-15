@@ -5,7 +5,10 @@ import { BookOpen, Search } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Knowledge Base | W1IT Solutions',
-  description: 'Access comprehensive IT guides, tutorials, and best practices from W1IT Solutions.',
+  description: 'Our knowledge base of IT guides and best practices is coming soon. In the meantime, browse our case studies or contact us directly.',
+  // Thin "Coming Soon" content with no real articles yet — keep it out of
+  // search results until there's substantive content here.
+  robots: { index: false, follow: true },
 }
 
 export default function KnowledgeBasePage() {

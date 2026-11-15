@@ -1,5 +1,3 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
 
@@ -38,10 +36,10 @@ export default function TestimonialsPage() {
         </div>
         <div className="relative max-w-content mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-display text-black mb-6">
+            <h1 className="text-display text-white mb-6">
               Client Success Stories
             </h1>
-            <p className="text-body-lg text-black/90 max-w-3xl mx-auto">
+            <p className="text-body-lg text-white/90 max-w-3xl mx-auto">
               Real stories from businesses we&apos;ve helped to succeed.
             </p>
           </div>

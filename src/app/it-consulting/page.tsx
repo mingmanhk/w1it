@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { generateSEO, generateServiceSchema, generateLocalBusinessSchema } from '@/lib/seo';
+import { generateSEO, generateServiceSchema } from '@/lib/seo';
 import ITConsultingContent from './ITConsultingContent';
 
 export const metadata: Metadata = generateSEO({
@@ -29,21 +29,10 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function ITConsulting() {
-  // Generate structured data for SEO
-  const localBusinessSchema = generateLocalBusinessSchema({
-    name: 'w1IT - IT Consulting',
-    description:
-      'Strategic IT consulting services including technology roadmapping, system architecture design, process optimization, and security compliance guidance with bilingual support.',
-    url: 'https://w1it.com/it-consulting',
-    email: 'contact@w1it.com',
-    address: {
-      addressLocality: 'Seattle',
-      addressRegion: 'WA',
-      addressCountry: 'US',
-    },
-    areaServed: ['Seattle', 'Bellevue', 'Issaquah', 'Snoqualmie', 'Redmond', 'Tacoma', 'Greater King County'],
-  });
-
+  // A page-level LocalBusiness entity used to be emitted here too, with a
+  // different name/city than the sitewide schema in layout.tsx — that gave
+  // Google two conflicting business identities. Only the Service schema
+  // belongs on this page now.
   const serviceSchema = generateServiceSchema({
     name: 'IT Consulting Services',
     description:
@@ -59,12 +48,6 @@ export default function ITConsulting() {
   return (
     <>
       {/* Structured Data for SEO */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema),
-        }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

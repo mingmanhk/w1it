@@ -7,7 +7,7 @@ import RelatedCaseStudies from '@/components/RelatedCaseStudies';
 export const metadata: Metadata = generateSEO({
   title: 'VMware to Hyper-V Migration - 60% Lower Virtualization Costs',
   description:
-    'How W1IT migrated 40 production VMs from VMware vSphere to Hyper-V after a 3x licensing renewal, cutting virtualization costs 60% with under 15 minutes of downtime per VM.',
+    'How W1IT migrated 40 production VMs from VMware vSphere to Hyper-V, cutting virtualization costs 60% with under 15 minutes of downtime per VM.',
   keywords: [
     'VMware to Hyper-V migration',
     'VMware alternatives',

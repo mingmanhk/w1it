@@ -26,10 +26,10 @@ export default function ITConsultingContent() {
         </div>
         <Container>
           <div className="relative text-center animate-fade-in">
-            <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-black mb-6">
+            <h1 className="font-heading font-bold text-4xl md:text-5xl lg:text-6xl text-white mb-6">
               {d.hero.title}
             </h1>
-            <p className="text-lg md:text-xl text-black/90 max-w-3xl mx-auto mb-8 font-body">
+            <p className="text-lg md:text-xl text-white/90 max-w-3xl mx-auto mb-8 font-body">
               {d.hero.subtitleBeforeLink}
               <a href="/it-services" className="text-rose hover:underline">{d.hero.linkText}</a>
               {d.hero.subtitleAfterLink}

@@ -30,6 +30,8 @@ export interface Dictionary {
       remoteSupport: string;
       security: string;
       technicalWriting: string;
+      itAutomation: string;
+      websiteDevelopment: string;
       itServices: string;
       itConsulting: string;
     };
@@ -38,6 +40,7 @@ export interface Dictionary {
       digitalTransformation: string;
       cybersecurityStrategy: string;
       customItSolutions: string;
+      websiteOptimization: string;
     };
     appsDropdown: {
       contactSyncMate: string;
@@ -333,6 +336,8 @@ export const en: Dictionary = {
       remoteSupport: 'Remote Support',
       security: 'Security',
       technicalWriting: 'Technical Writing',
+      itAutomation: 'IT Automation',
+      websiteDevelopment: 'Website Development',
       itServices: 'IT Services',
       itConsulting: 'IT Consulting',
     },
@@ -341,6 +346,7 @@ export const en: Dictionary = {
       digitalTransformation: 'Digital Transformation',
       cybersecurityStrategy: 'Cybersecurity Strategy',
       customItSolutions: 'Custom IT Solutions',
+      websiteOptimization: 'Website Optimization',
     },
     appsDropdown: {
       contactSyncMate: 'Contact SyncMate',
@@ -1320,6 +1326,8 @@ export const zhTW: Dictionary = {
       remoteSupport: '遠端支援',
       security: '資訊安全',
       technicalWriting: '技術文件撰寫',
+      itAutomation: 'IT 自動化',
+      websiteDevelopment: '網站開發',
       itServices: 'IT 服務總覽',
       itConsulting: 'IT 顧問諮詢',
     },
@@ -1328,6 +1336,7 @@ export const zhTW: Dictionary = {
       digitalTransformation: '數位轉型',
       cybersecurityStrategy: '資安策略規劃',
       customItSolutions: '客製化 IT 解決方案',
+      websiteOptimization: '網站優化',
     },
     appsDropdown: {
       contactSyncMate: 'Contact SyncMate',

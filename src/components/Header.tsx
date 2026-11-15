@@ -25,6 +25,8 @@ export default function Header() {
                 { href: '/services/remote-support', label: dict.nav.servicesDropdown.remoteSupport },
                 { href: '/services/security', label: dict.nav.servicesDropdown.security },
                 { href: '/services/technical-writing', label: dict.nav.servicesDropdown.technicalWriting },
+                { href: '/services/it-automation', label: dict.nav.servicesDropdown.itAutomation },
+                { href: '/services/website-development', label: dict.nav.servicesDropdown.websiteDevelopment },
                 { href: '/it-services', label: dict.nav.servicesDropdown.itServices },
                 { href: '/it-consulting', label: dict.nav.servicesDropdown.itConsulting },
             ]
@@ -37,6 +39,7 @@ export default function Header() {
                 { href: '/solutions/digital-transformation', label: dict.nav.solutionsDropdown.digitalTransformation },
                 { href: '/solutions/cybersecurity-strategy', label: dict.nav.solutionsDropdown.cybersecurityStrategy },
                 { href: '/solutions/custom-it-solutions', label: dict.nav.solutionsDropdown.customItSolutions },
+                { href: '/solutions/website-optimization', label: dict.nav.solutionsDropdown.websiteOptimization },
             ]
         },
         {
@@ -111,10 +114,12 @@ export default function Header() {
                                     <>
                                         <button
                                             onClick={() => handleDropdown(link.href)}
-                                            className="flex items-center text-base font-medium text-fg-muted hover:text-fg focus:outline-none"
+                                            aria-expanded={openDropdown === link.href}
+                                            aria-haspopup="true"
+                                            className="flex items-center text-base font-medium text-fg-muted hover:text-fg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2968D8] focus-visible:ring-offset-2 rounded"
                                         >
                                             <span>{link.label}</span>
-                                            <ChevronDown className={`ml-2 h-5 w-5 ${openDropdown === link.href ? 'transform rotate-180' : ''}`} />
+                                            <ChevronDown className={`ml-2 h-5 w-5 ${openDropdown === link.href ? 'transform rotate-180' : ''}`} aria-hidden="true" />
                                         </button>
                                         {openDropdown === link.href && (
                                             <div className="absolute z-10 -ml-4 mt-3 transform px-2 w-screen max-w-md sm:px-0 lg:ml-0 lg:left-1/2 lg:-translate-x-1/2">
@@ -156,14 +161,14 @@ export default function Header() {
                             aria-label="Search the site"
                             className="flex items-center gap-1 px-2 py-2 rounded-lg text-sm font-medium text-fg-muted hover:text-fg hover:bg-surface-1 transition-colors"
                         >
-                            <Search className="h-5 w-5" />
+                            <Search className="h-5 w-5" aria-hidden="true" />
                         </button>
                         <button
                             onClick={toggleLang}
                             aria-label={lang === 'en' ? 'Switch to Traditional Chinese' : '切換為英文'}
                             className="flex items-center gap-1 px-2 py-2 rounded-lg text-sm font-medium text-fg-muted hover:text-fg hover:bg-surface-1 transition-colors"
                         >
-                            <Languages className="h-5 w-5" />
+                            <Languages className="h-5 w-5" aria-hidden="true" />
                             <span>{dict.common.langToggleLabel}</span>
                         </button>
                         <button
@@ -171,7 +176,7 @@ export default function Header() {
                             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                             className="p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-surface-1 transition-colors"
                         >
-                            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                            {theme === 'dark' ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
                         </button>
                         <Button href="/contact" variant="primary">
                             {dict.common.getStarted}
@@ -185,14 +190,14 @@ export default function Header() {
                             aria-label="Search the site"
                             className="p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-surface-1 transition-colors"
                         >
-                            <Search className="h-5 w-5" />
+                            <Search className="h-5 w-5" aria-hidden="true" />
                         </button>
                         <button
                             onClick={toggleLang}
                             aria-label={lang === 'en' ? 'Switch to Traditional Chinese' : '切換為英文'}
                             className="flex items-center gap-0.5 px-1.5 py-2 rounded-lg text-xs font-medium text-fg-muted hover:text-fg hover:bg-surface-1 transition-colors"
                         >
-                            <Languages className="h-5 w-5" />
+                            <Languages className="h-5 w-5" aria-hidden="true" />
                             <span>{dict.common.langToggleLabel}</span>
                         </button>
                         <button
@@ -200,7 +205,7 @@ export default function Header() {
                             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
                             className="p-2 rounded-lg text-fg-muted hover:text-fg hover:bg-surface-1 transition-colors"
                         >
-                            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+                            {theme === 'dark' ? <Sun className="h-5 w-5" aria-hidden="true" /> : <Moon className="h-5 w-5" aria-hidden="true" />}
                         </button>
                         <button
                             onClick={() => setIsOpen(!isOpen)}
@@ -223,10 +228,12 @@ export default function Header() {
                                     <>
                                         <button
                                             onClick={() => handleDropdown(link.href)}
-                                            className="w-full flex items-center justify-between px-3 py-2 rounded-md text-base font-medium text-fg-muted hover:text-fg hover:bg-surface-1"
+                                            aria-expanded={openDropdown === link.href}
+                                            aria-haspopup="true"
+                                            className="w-full flex items-center justify-between px-3 py-2 rounded-md text-base font-medium text-fg-muted hover:text-fg hover:bg-surface-1 focus-visible:ring-2 focus-visible:ring-[#2968D8] focus-visible:ring-inset"
                                         >
                                             <span>{link.label}</span>
-                                            <ChevronDown className={`ml-2 h-5 w-5 ${openDropdown === link.href ? 'transform rotate-180' : ''}`} />
+                                            <ChevronDown className={`ml-2 h-5 w-5 ${openDropdown === link.href ? 'transform rotate-180' : ''}`} aria-hidden="true" />
                                         </button>
                                         {openDropdown === link.href && (
                                             <div className="px-3 pt-2 pb-3 space-y-1">

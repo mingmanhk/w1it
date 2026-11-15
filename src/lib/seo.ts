@@ -29,9 +29,19 @@ export function generateSEO(config: SEOConfig): Metadata {
     openGraph = {},
   } = config;
 
-  const fullTitle = title.includes('W1IT Solutions')
+  // Case-insensitive + "w1IT"-stylization-aware check: the old exact-match
+  // check only matched the literal string "W1IT Solutions", so titles using
+  // the "w1IT" stylization (most of them) always got " | W1IT Solutions"
+  // appended — sometimes pushing already-long titles to ~150+ characters,
+  // far past Google's ~60-char display limit. Now: skip the suffix if the
+  // brand is already present in any form, and skip it (rather than
+  // truncate the title itself) if adding it would blow well past the
+  // practical SERP limit.
+  const SUFFIX = ' | W1IT Solutions';
+  const hasBrand = /w1\s?it/i.test(title);
+  const fullTitle = hasBrand || title.length + SUFFIX.length > 60
     ? title
-    : `${title} | W1IT Solutions`;
+    : `${title}${SUFFIX}`;
 
   const url = canonical
     ? `${defaultSEO.siteUrl}${canonical}`
@@ -257,9 +267,7 @@ export function generateOrganizationSchema(): object {
       },
     ],
     priceRange: '$$',
-    sameAs: [
-      // Add social media links here when available
-    ],
+    sameAs: ['https://www.linkedin.com/in/mingmanhk/'],
     contactPoint: {
       '@type': 'ContactPoint',
       contactType: 'Customer Service',

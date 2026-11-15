@@ -1,4 +1,5 @@
 import { MetadataRoute } from 'next'
+import { CASE_STUDY_SLUGS } from '@/lib/caseStudySlugs'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://w1it.com'
@@ -54,24 +55,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }))
 
-  // Case study pages (final URLs — old /blog/<slug> URLs 301 here)
-  const caseStudyPages = [
-    '/case-studies/ai-noc-unified-security-monitoring',
-    '/case-studies/fortigate-fortibleed-incident-response',
-    '/case-studies/fortigate-active-active-asymmetric-traffic-troubleshooting',
-    '/case-studies/building-in-house-private-ai-assistant',
-    '/case-studies/it-governance-and-standardized-operations',
-    '/case-studies/bilingual-documentation-global-trade',
-    '/case-studies/choosing-it-support-model',
-    '/case-studies/ferry-company-backup-modernization',
-    '/case-studies/fragmented-it-standardized-infrastructure',
-    '/case-studies/missing-it-checklist-outage-recovery',
-    '/case-studies/network-security-remote-teams',
-    '/case-studies/top-it-mistakes-small-businesses',
-    '/case-studies/vmware-to-hyperv-migration',
-    '/case-studies/why-businesses-need-it-documentation',
-    '/case-studies/wifi-setup-guide-seattle',
-  ].map(path => ({
+  // Case study pages (final URLs — old /blog/<slug> URLs 301 here).
+  // Sourced from the same CASE_STUDY_SLUGS constant middleware.ts uses, so
+  // the sitemap and the legacy-redirect list can never drift apart again.
+  const caseStudyPages = CASE_STUDY_SLUGS.map(slug => `/case-studies/${slug}`).map(path => ({
     url: `${baseUrl}${path}`,
     lastModified: currentDate,
     changeFrequency: 'monthly' as const,
@@ -80,10 +67,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Resource & support pages
   const resourcePages = [
-    '/checklists',
-    '/documentation',
+    // '/checklists', '/documentation', and '/knowledge-base' are deliberately
+    // excluded: they are thin "Coming Soon" stubs now marked noindex, so
+    // submitting them to Google would contradict that signal.
     '/emergency',
-    '/knowledge-base',
     '/sla',
     '/support',
     '/sales',

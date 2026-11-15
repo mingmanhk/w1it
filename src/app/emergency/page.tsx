@@ -16,10 +16,10 @@ export default function EmergencyPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-navy/60 to-navy/80" />
         <div className="relative max-w-4xl mx-auto text-center px-8">
             <AlertTriangle className="w-24 h-24 mx-auto mb-6 animate-pulse text-white" />
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-black mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6">
               Emergency IT Support
             </h1>
-            <p className="text-xl md:text-2xl text-black/90 mb-8">
+            <p className="text-xl md:text-2xl text-white/90 mb-8">
               Critical IT issues? We&apos;re here to help 24/7
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">

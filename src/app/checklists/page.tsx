@@ -5,7 +5,10 @@ import { CheckSquare, Download } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'IT Checklists | W1IT Solutions',
-  description: 'Download free IT checklists for security, maintenance, onboarding, and more from W1IT Solutions.',
+  description: 'Our downloadable IT checklists are coming soon. Contact W1IT Solutions for a personalized assessment today.',
+  // Thin "Coming Soon" content with no downloadable checklists yet — keep
+  // it out of search results until there's substantive content here.
+  robots: { index: false, follow: true },
 }
 
 export default function ChecklistsPage() {
@@ -15,10 +18,10 @@ export default function ChecklistsPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-navy/60 to-navy/80" />
         <div className="relative max-w-4xl mx-auto text-center px-8">
             <CheckSquare className="w-20 h-20 mx-auto mb-6 opacity-90 text-white" />
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-black mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6">
               IT Checklists
             </h1>
-            <p className="text-xl md:text-2xl text-black/90 mb-8">
+            <p className="text-xl md:text-2xl text-white/90 mb-8">
               Free downloadable IT checklists for your business
             </p>
         </div>

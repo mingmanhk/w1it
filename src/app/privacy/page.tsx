@@ -9,7 +9,7 @@ import Image from 'next/image';
  */
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy',
+  title: 'Privacy Policy | W1IT Solutions',
   description: 'Privacy Policy for W1IT Solutions. Learn how we collect, use, and protect your data.',
 };
 
@@ -30,10 +30,10 @@ export default function PrivacyPolicyPage() {
         </div>
         <div className="relative max-w-content mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-display text-black mb-6">
+            <h1 className="text-display text-white mb-6">
               Privacy Policy
             </h1>
-            <p className="text-body-lg text-black/90 max-w-3xl mx-auto">
+            <p className="text-body-lg text-white/90 max-w-3xl mx-auto">
               Your privacy is important to us
             </p>
           </div>

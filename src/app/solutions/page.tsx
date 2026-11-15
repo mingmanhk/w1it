@@ -1,8 +1,9 @@
 'use client';
 
-import { Cpu, Shield, Globe, BarChart3, Sliders } from 'lucide-react';
+import { Cpu, Shield, Globe, BarChart3, Sliders, ArrowRight } from 'lucide-react';
 import Button from '@/components/Button';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useLanguage } from '@/components/LanguageProvider';
 
 /**
@@ -17,6 +18,16 @@ const icons = [Cpu, Sliders, Globe, Shield, BarChart3];
 export default function SolutionsPage() {
   const { dict } = useLanguage();
   const solutions = dict.solutionsHub.items.map((s, i) => ({ ...s, icon: icons[i] }));
+
+  // Real solution detail pages. Previously, every card on this hub linked
+  // straight to /contact with no way to reach the actual detail pages.
+  const solutionPages = [
+    { href: '/solutions/data-analytics', label: dict.nav.solutionsDropdown.dataAnalytics },
+    { href: '/solutions/digital-transformation', label: dict.nav.solutionsDropdown.digitalTransformation },
+    { href: '/solutions/cybersecurity-strategy', label: dict.nav.solutionsDropdown.cybersecurityStrategy },
+    { href: '/solutions/custom-it-solutions', label: dict.nav.solutionsDropdown.customItSolutions },
+    { href: '/solutions/website-optimization', label: dict.nav.solutionsDropdown.websiteOptimization },
+  ];
 
   return (
     <div className="bg-surface-0">
@@ -34,10 +45,10 @@ export default function SolutionsPage() {
         </div>
         <div className="relative z-10 max-w-[1200px] mx-auto px-6">
           <div className="max-w-[800px] mx-auto text-center">
-            <h1 className="text-[42px] font-bold text-black mb-6">
+            <h1 className="text-[42px] font-bold text-white mb-6">
               {dict.solutionsHub.hero.title}
             </h1>
-            <p className="text-[17px] text-black/90">
+            <p className="text-[17px] text-white/90">
               {dict.solutionsHub.hero.subtitle}
             </p>
           </div>
@@ -88,6 +99,27 @@ export default function SolutionsPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section / Explore Every Solution in Detail */}
+      <section className="py-16 bg-surface-0">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <h2 className="text-[28px] font-bold text-fg mb-8 text-center">
+            Explore Every Solution in Detail
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {solutionPages.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                className="flex items-center justify-between gap-3 p-5 bg-surface-1 border border-line rounded-lg hover:border-[#3A81F7] transition-colors"
+              >
+                <span className="text-[16px] font-medium text-fg">{page.label}</span>
+                <ArrowRight className="w-4 h-4 text-fg-muted flex-shrink-0" aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

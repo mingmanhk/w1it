@@ -6,7 +6,11 @@ import { FileText, Code } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Documentation | W1IT Solutions',
-  description: 'Technical documentation, API references, and integration guides from W1IT Solutions.',
+  description: 'Our technical documentation library is coming soon. Contact W1IT Solutions directly for documentation support today.',
+  // Thin "Coming Soon" content with no real documentation yet — keep it out
+  // of search results until there's substantive content here. The page
+  // itself still renders normally for anyone who navigates to it directly.
+  robots: { index: false, follow: true },
 }
 
 export default function DocumentationPage() {
@@ -25,10 +29,10 @@ export default function DocumentationPage() {
         </div>
         <div className="relative max-w-4xl mx-auto text-center px-8">
             <FileText className="w-20 h-20 mx-auto mb-6 opacity-90 text-white" />
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-black mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6">
               Documentation
             </h1>
-            <p className="text-xl md:text-2xl text-black/90 mb-8">
+            <p className="text-xl md:text-2xl text-white/90 mb-8">
               Technical documentation and integration guides
             </p>
         </div>

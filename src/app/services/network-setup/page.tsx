@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { generateSEO, generateServiceSchema, generateLocalBusinessSchema } from '@/lib/seo';
+import { generateSEO, generateServiceSchema } from '@/lib/seo';
 import NetworkSetupContent from './NetworkSetupContent';
 
 /**
@@ -32,20 +32,11 @@ export const metadata: Metadata = generateSEO({
 });
 
 export default function NetworkSetup() {
-  const localBusinessSchema = generateLocalBusinessSchema({
-    name: 'w1IT - Network Setup Services',
-    description:
-      'Professional network setup, WiFi installation, and network troubleshooting services for homes and businesses in the Seattle area.',
-    url: 'https://w1it.com/services/network-setup',
-    email: 'contact@w1it.com',
-    address: {
-      addressLocality: 'Seattle',
-      addressRegion: 'WA',
-      addressCountry: 'US',
-    },
-    areaServed: ['Seattle', 'Bellevue', 'Issaquah', 'Snoqualmie', 'Redmond'],
-  });
-
+  // A page-level LocalBusiness entity used to be emitted here too, with a
+  // different name/city than the one sitewide schema in layout.tsx — that
+  // created two conflicting business identities for Google. Only the
+  // page-specific Service schema belongs here; the sitewide schema already
+  // covers LocalBusiness/Organization once, consistently, everywhere.
   const serviceSchema = generateServiceSchema({
     name: 'Network Setup & Configuration',
     description:
@@ -60,12 +51,6 @@ export default function NetworkSetup() {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessSchema),
-        }}
-      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

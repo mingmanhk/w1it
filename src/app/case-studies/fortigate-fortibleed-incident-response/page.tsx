@@ -6,7 +6,7 @@ import RelatedCaseStudies from '@/components/RelatedCaseStudies';
 export const metadata = generateSEO({
   title: 'FortiGate FortiBleed Incident Response',
   description:
-    'FortiBleed is a chained campaign stacking known, patchable FortiOS vulnerabilities with large-scale credential reuse against FortiGate admin and SSL-VPN logins. How we patched to a current build, hunted for persistence, rotated every credential, enforced MFA, and rebuilt monitoring around FortiAnalyzer, a SIEM, and an infrastructure monitoring platform.',
+    'FortiBleed chains patchable FortiOS flaws with credential reuse. How we patched, hunted for persistence, rotated every credential, and rebuilt monitoring.',
   keywords: [
     'FortiGate FortiBleed',
     'FortiGate credential attack',

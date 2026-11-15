@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { startTransition, useEffect, useState } from 'react';
 import { List, X } from 'lucide-react';
 
 type Heading = {
@@ -57,13 +57,18 @@ export default function TableOfContents({ selector = '#main-content' }: { select
       };
     });
 
-    setHeadings(found);
+    // Deferred via startTransition: this derives state from an imperative
+    // DOM scan the effect just performed (headings don't exist to scan
+    // until after mount), so the effect itself is unavoidable — but setting
+    // state synchronously inside it risks a cascading render. startTransition
+    // marks the update as non-urgent instead of forcing it inline.
+    startTransition(() => setHeadings(found));
 
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setActiveId(entry.target.id);
+            startTransition(() => setActiveId(entry.target.id));
           }
         });
       },

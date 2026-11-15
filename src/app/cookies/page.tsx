@@ -8,7 +8,7 @@ import Image from 'next/image';
  */
 
 export const metadata = {
-  title: 'Cookie Policy | W1 IT Solutions',
+  title: 'Cookie Policy | W1IT Solutions',
   description: 'Cookie policy for W1 IT Solutions. Learn about how we use cookies and tracking technologies.',
 };
 
@@ -29,10 +29,10 @@ export default function CookiePolicy() {
         </div>
         <div className="relative max-w-content mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-display text-black mb-6">
+            <h1 className="text-display text-white mb-6">
               Cookie Policy
             </h1>
-            <p className="text-body-lg text-black/90 max-w-3xl mx-auto">
+            <p className="text-body-lg text-white/90 max-w-3xl mx-auto">
               Last updated: December 25, 2025
             </p>
           </div>

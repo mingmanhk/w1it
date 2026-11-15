@@ -15,7 +15,7 @@ const DATA_FLOW_DIAGRAM = `flowchart LR
 export const metadata = generateSEO({
   title: 'Building a Unified, AI-Assisted NOC',
   description:
-    'How we correlated six previously disconnected tools - firewall analytics, infrastructure monitoring, SNMP polling, an EDR platform, an MDM platform, and a cloud identity and email suite - into one real-time security baseline through a new Linux SIEM, with a local, on-prem LLM on a NAS appliance with GPU acceleration assisting threat prediction.',
+    'How we unified six disconnected security tools into one real-time SIEM dashboard, with a local, on-prem LLM assisting threat detection entirely on-site.',
   keywords: [
     'NOC modernization',
     'infrastructure monitoring platform',

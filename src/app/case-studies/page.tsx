@@ -12,6 +12,17 @@ export const metadata: Metadata = {
 export default function CaseStudiesPage() {
   const caseStudies = [
     {
+      title: "IT Governance and Standardizing Operations: A Practical Guide",
+      slug: "it-governance-and-standardized-operations",
+      excerpt: "What IT governance actually means for a growing business, the frameworks worth borrowing from, and a right-sized path to standardized operations without an enterprise budget.",
+      category: "IT Operations",
+      industry: "W1IT (Internal)",
+      readTime: "9 min read",
+      date: "Oct 22, 2026",
+      image: "/images/brand/case-backup.png",
+      tags: ["IT Governance", "Standardization", "Change Management", "ITIL"],
+    },
+    {
       title: "Asymmetric Traffic in a FortiGate Active-Active Cluster: The HA Setup That Fought Itself",
       slug: "fortigate-active-active-asymmetric-traffic-troubleshooting",
       excerpt: "A field lesson from early in a networking career: an active-active FortiGate cluster showed healthy HA status the entire time while quietly resetting live sessions, because the upstream network and the cluster were load-balancing the same traffic two different ways.",

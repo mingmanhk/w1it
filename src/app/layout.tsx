@@ -97,7 +97,8 @@ const jsonLd = {
     "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
     "opens": "08:00",
     "closes": "18:00"
-  }
+  },
+  "sameAs": ["https://www.linkedin.com/in/mingmanhk/"]
 };
 
 export default function RootLayout({

@@ -1,8 +1,9 @@
 'use client';
 
-import { Server, BarChart3, Globe, Database, HelpCircle } from 'lucide-react';
+import { Server, BarChart3, Globe, Database, HelpCircle, ArrowRight } from 'lucide-react';
 import Button from '@/components/Button';
 import Hero from '@/components/Hero';
+import Link from 'next/link';
 import { useLanguage } from '@/components/LanguageProvider';
 
 /**
@@ -18,6 +19,19 @@ const icons = [Server, BarChart3, Globe, Database, HelpCircle];
 export default function ServicesPage() {
   const { dict } = useLanguage();
   const serviceCategories = dict.servicesHub.categories.map((c, i) => ({ ...c, icon: icons[i] }));
+
+  // Real service detail pages. Previously, every card on this hub linked
+  // straight to /contact with no way to reach the actual detail pages.
+  const servicePages = [
+    { href: '/services/managed-services', label: dict.nav.servicesDropdown.managedServices },
+    { href: '/services/cloud-solutions', label: dict.nav.servicesDropdown.cloudSolutions },
+    { href: '/services/network-setup', label: dict.nav.servicesDropdown.networkSetup },
+    { href: '/services/remote-support', label: dict.nav.servicesDropdown.remoteSupport },
+    { href: '/services/security', label: dict.nav.servicesDropdown.security },
+    { href: '/services/technical-writing', label: dict.nav.servicesDropdown.technicalWriting },
+    { href: '/services/it-automation', label: dict.nav.servicesDropdown.itAutomation },
+    { href: '/services/website-development', label: dict.nav.servicesDropdown.websiteDevelopment },
+  ];
 
   return (
     <div className="bg-surface-0">
@@ -70,6 +84,27 @@ export default function ServicesPage() {
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Section / Explore Every Service in Detail */}
+      <section className="py-16 bg-surface-1">
+        <div className="max-w-[1200px] mx-auto px-6">
+          <h2 className="text-[28px] font-bold text-fg mb-8 text-center">
+            Explore Every Service in Detail
+          </h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {servicePages.map((page) => (
+              <Link
+                key={page.href}
+                href={page.href}
+                className="flex items-center justify-between gap-3 p-5 bg-surface-0 border border-line rounded-lg hover:border-[#3A81F7] transition-colors"
+              >
+                <span className="text-[16px] font-medium text-fg">{page.label}</span>
+                <ArrowRight className="w-4 h-4 text-fg-muted flex-shrink-0" aria-hidden="true" />
+              </Link>
+            ))}
           </div>
         </div>
       </section>

@@ -6,7 +6,7 @@ import RelatedCaseStudies from '@/components/RelatedCaseStudies';
 export const metadata = generateSEO({
   title: 'Building an In-House Private AI Assistant',
   description:
-    'Why we built our own on-prem AI assistant instead of using a commercial cloud tool for internal work: two open-weight models, 53 skills, and zero data ever sent off our own hardware.',
+    'Why we built our own on-prem AI assistant instead of a commercial cloud tool: two open-weight models, 53 skills, zero data ever sent off our hardware.',
   keywords: [
     'on-prem AI assistant',
     'local LLM',

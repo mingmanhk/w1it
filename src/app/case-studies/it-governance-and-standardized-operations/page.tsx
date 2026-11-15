@@ -9,7 +9,7 @@ import RelatedCaseStudies from '@/components/RelatedCaseStudies';
 export const metadata: Metadata = generateSEO({
   title: 'IT Governance and Standardizing Operations - A Practical Guide',
   description:
-    'A practical, right-sized approach to IT governance and standardized operations for small and mid-size businesses: what frameworks like ITIL and NIST actually offer, and where to start without an enterprise budget.',
+    'A right-sized approach to IT governance for small and mid-size businesses: what ITIL and NIST actually offer, and where to start without an enterprise budget.',
   keywords: [
     'IT governance',
     'standardize IT operations',

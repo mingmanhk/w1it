@@ -88,23 +88,31 @@ export default function ContactPage() {
               <form onSubmit={handleSubmit} className="bg-surface-0 p-8">
                 <div className="grid grid-cols-1 gap-6">
                   <div>
-                    <label htmlFor="name" className="block text-[16px] font-bold text-fg mb-2">{dict.contact.form.name}</label>
+                    <label htmlFor="name" className="block text-[16px] font-bold text-fg mb-2">
+                      {dict.contact.form.name} <span aria-hidden="true" className="text-red-700">*</span>
+                      <span className="sr-only"> (required)</span>
+                    </label>
                     <input
                       type="text"
                       id="name"
                       name="name"
                       minLength={2}
-                      className="block w-full px-4 py-3 border border-line focus:ring-[#3A81F7] focus:border-[#3A81F7] text-[16px] text-fg"
+                      aria-required="true"
+                      className="block w-full px-4 py-3 border border-line focus:ring-2 focus:ring-[#2968D8] focus:border-[#2968D8] text-[16px] text-fg"
                       required
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-[16px] font-bold text-fg mb-2">{dict.contact.form.email}</label>
+                    <label htmlFor="email" className="block text-[16px] font-bold text-fg mb-2">
+                      {dict.contact.form.email} <span aria-hidden="true" className="text-red-700">*</span>
+                      <span className="sr-only"> (required)</span>
+                    </label>
                     <input
                       type="email"
                       id="email"
                       name="email"
-                      className="block w-full px-4 py-3 border border-line focus:ring-[#3A81F7] focus:border-[#3A81F7] text-[16px] text-fg"
+                      aria-required="true"
+                      className="block w-full px-4 py-3 border border-line focus:ring-2 focus:ring-[#2968D8] focus:border-[#2968D8] text-[16px] text-fg"
                       required
                     />
                   </div>
@@ -114,17 +122,21 @@ export default function ContactPage() {
                       type="text"
                       id="company"
                       name="company"
-                      className="block w-full px-4 py-3 border border-line focus:ring-[#3A81F7] focus:border-[#3A81F7] text-[16px] text-fg"
+                      className="block w-full px-4 py-3 border border-line focus:ring-2 focus:ring-[#2968D8] focus:border-[#2968D8] text-[16px] text-fg"
                     />
                   </div>
                   <div>
-                    <label htmlFor="message" className="block text-[16px] font-bold text-fg mb-2">{dict.contact.form.message}</label>
+                    <label htmlFor="message" className="block text-[16px] font-bold text-fg mb-2">
+                      {dict.contact.form.message} <span aria-hidden="true" className="text-red-700">*</span>
+                      <span className="sr-only"> (required)</span>
+                    </label>
                     <textarea
                       id="message"
                       name="message"
                       rows={5}
                       minLength={10}
-                      className="block w-full px-4 py-3 border border-line focus:ring-[#3A81F7] focus:border-[#3A81F7] text-[16px] text-fg"
+                      aria-required="true"
+                      className="block w-full px-4 py-3 border border-line focus:ring-2 focus:ring-[#2968D8] focus:border-[#2968D8] text-[16px] text-fg"
                       required
                     ></textarea>
                   </div>
@@ -134,8 +146,10 @@ export default function ContactPage() {
                     {status === 'submitting' ? dict.contact.form.submitting : dict.contact.form.submit}
                   </Button>
                 </div>
-                {status === 'success' && <p className="text-[16px] text-[#00A878] mt-4">{dict.contact.form.success}</p>}
-                {status === 'error' && <p className="text-[16px] text-red-500 mt-4">{dict.contact.form.error}</p>}
+                <div role="status" aria-live="polite">
+                  {status === 'success' && <p className="text-[16px] text-emerald-700 mt-4 font-medium">{dict.contact.form.success}</p>}
+                  {status === 'error' && <p className="text-[16px] text-red-700 mt-4 font-medium">{dict.contact.form.error}</p>}
+                </div>
               </form>
             </div>
 

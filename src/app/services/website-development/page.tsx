@@ -26,7 +26,7 @@ export default function WebsiteDevelopmentPage() {
         <div className="absolute inset-0 bg-gradient-to-b from-navy/60 to-navy/80" />
         <div className="relative z-10 max-w-[1200px] mx-auto px-6">
           <div className="max-w-[800px] mx-auto text-center">
-            <h1 className="text-[42px] font-bold text-black mb-6">
+            <h1 className="text-[42px] font-bold text-white mb-6">
               {d.hero.title}
             </h1>
             <p className="text-[17px] text-white/90 max-w-3xl mx-auto mb-8">

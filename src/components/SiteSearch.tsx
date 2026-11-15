@@ -32,14 +32,26 @@ export default function SiteSearch() {
   const inputRef = useRef<HTMLInputElement>(null);
   const router = useRouter();
 
+  // Opening the search modal always resets its query/selection and focuses
+  // the input. Previously this reset lived in a separate `useEffect` keyed
+  // on `open`, which called setState synchronously inside an effect body
+  // (triggers an extra, avoidable render pass). Doing the reset directly at
+  // the one place `open` is actually set to true avoids that.
+  const openSearch = () => {
+    setQuery('');
+    setActiveIndex(0);
+    setOpen(true);
+    setTimeout(() => inputRef.current?.focus(), 50);
+  };
+
   useEffect(() => {
-    const openHandler = () => setOpen(true);
+    const openHandler = () => openSearch();
     window.addEventListener('open-site-search', openHandler);
 
     const keyHandler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        setOpen(true);
+        openSearch();
       }
       if (e.key === 'Escape') {
         setOpen(false);
@@ -52,14 +64,6 @@ export default function SiteSearch() {
       window.removeEventListener('keydown', keyHandler);
     };
   }, []);
-
-  useEffect(() => {
-    if (open) {
-      setQuery('');
-      setActiveIndex(0);
-      setTimeout(() => inputRef.current?.focus(), 50);
-    }
-  }, [open]);
 
   const results = useMemo(() => {
     if (!query.trim()) return [];
@@ -96,7 +100,7 @@ export default function SiteSearch() {
       <button aria-label="Close search" className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
       <div className="relative w-full max-w-xl bg-surface-0 rounded-xl shadow-2xl border border-line overflow-hidden">
         <div className="flex items-center gap-3 px-4 py-3 border-b border-line">
-          <Search className="w-5 h-5 text-fg-subtle shrink-0" />
+          <Search className="w-5 h-5 text-fg-subtle shrink-0" aria-hidden="true" />
           <input
             ref={inputRef}
             value={query}
@@ -106,10 +110,11 @@ export default function SiteSearch() {
             }}
             onKeyDown={handleKeyDown}
             placeholder="Search case studies, services, solutions…"
-            className="flex-1 bg-transparent outline-none text-base text-fg placeholder:text-fg-subtle"
+            aria-label="Search the site"
+            className="flex-1 bg-transparent outline-none focus-visible:ring-2 focus-visible:ring-[#2968D8] rounded text-base text-fg placeholder:text-fg-subtle"
           />
           <button onClick={() => setOpen(false)} aria-label="Close search">
-            <X className="w-5 h-5 text-fg-subtle" />
+            <X className="w-5 h-5 text-fg-subtle" aria-hidden="true" />
           </button>
         </div>
         {query.trim() && (

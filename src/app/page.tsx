@@ -1,5 +1,3 @@
-'use client';
-
 import Hero from '@/components/homepage/Hero';
 import ValuePillars from '@/components/homepage/ValuePillars';
 import CoreServices from '@/components/homepage/CoreServices';

@@ -50,10 +50,10 @@ export default function SupportPage() {
         </div>
         <div className="relative max-w-4xl mx-auto text-center px-8">
             <Headphones className="w-20 h-20 mx-auto mb-6 opacity-90 text-white" />
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-black mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6">
               Support Portal
             </h1>
-            <p className="text-xl md:text-2xl text-black/90 mb-8">
+            <p className="text-xl md:text-2xl text-white/90 mb-8">
               We&apos;re here to help with all your IT needs
             </p>
         </div>

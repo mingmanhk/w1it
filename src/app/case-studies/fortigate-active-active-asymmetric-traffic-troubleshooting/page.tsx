@@ -6,7 +6,7 @@ import RelatedCaseStudies from '@/components/RelatedCaseStudies';
 export const metadata = generateSEO({
   title: 'Asymmetric Traffic in a FortiGate Active-Active Cluster',
   description:
-    'A field lesson from early in a networking career: an active-active FortiGate HA cluster that looked perfectly healthy while quietly dropping sessions, because the upstream network and the cluster were load-balancing traffic two different ways.',
+    'An active-active FortiGate HA cluster looked perfectly healthy while quietly dropping sessions - because two layers were load-balancing traffic differently.',
   keywords: [
     'FortiGate active-active',
     'FGCP HA troubleshooting',

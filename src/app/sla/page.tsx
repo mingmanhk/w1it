@@ -26,10 +26,10 @@ export default function SLAPage() {
         </div>
         <div className="relative max-w-4xl mx-auto text-center px-8">
             <Shield className="w-20 h-20 mx-auto mb-6 opacity-90 text-white" />
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-black mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white mb-6">
               Service Level Agreement
             </h1>
-            <p className="text-xl md:text-2xl text-black/90 mb-8">
+            <p className="text-xl md:text-2xl text-white/90 mb-8">
               Our commitment to quality, reliability, and responsive support
             </p>
         </div>
