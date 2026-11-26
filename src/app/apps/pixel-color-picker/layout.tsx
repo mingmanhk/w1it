@@ -19,6 +19,9 @@ export const metadata: Metadata = generateSEO({
     'design tools macOS',
   ],
   canonical: '/apps/pixel-color-picker',
+  // Thin product stub whose real home is taskin.app; kept out of Google's
+  // index so crawl attention goes to the IT service pages.
+  noindex: true,
   openGraph: {
     title: 'Pixel Color Picker - Fast macOS Color Picker App',
     description: 'Pick colors with pixel-perfect precision. Free, offline, open-source macOS app.',

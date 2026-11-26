@@ -16,6 +16,9 @@ export const metadata: Metadata = generateSEO({
     'Contact SyncMate',
   ],
   canonical: '/apps/contact-syncmate',
+  // Thin product stub whose real home is taskin.app; kept out of Google's
+  // index so crawl attention goes to the IT service pages.
+  noindex: true,
   openGraph: {
     title: 'Contact SyncMate - Google & Apple Contacts Sync',
     description: 'Perfect 2-way sync between Google Contacts and Apple Contacts on macOS.',

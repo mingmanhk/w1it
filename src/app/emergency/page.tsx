@@ -2,6 +2,8 @@ import { Metadata } from 'next'
 import Container from '@/components/Container'
 import Button from '@/components/Button'
 import { AlertTriangle, Phone, Clock, Shield } from 'lucide-react'
+import DeepDive from '@/components/DeepDive';
+import { deepDives } from '@/content/deepDives';
 
 export const metadata: Metadata = {
   title: 'Emergency IT Support | W1IT Solutions',
@@ -109,6 +111,8 @@ export default function EmergencyPage() {
           </div>
         </Container>
       </section>
+
+      <DeepDive content={deepDives.emergency} />
 
       {/* CTA Section */}
       <section className="py-20 md:py-32">

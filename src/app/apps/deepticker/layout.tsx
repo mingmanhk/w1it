@@ -17,6 +17,9 @@ export const metadata: Metadata = generateSEO({
     'stock ticker iOS',
   ],
   canonical: '/apps/deepticker',
+  // Thin product stub whose real home is taskin.app; kept out of Google's
+  // index so crawl attention goes to the IT service pages.
+  noindex: true,
   openGraph: {
     title: 'DeepTicker - Stock Search & Watchlist iOS App',
     description: 'Real-time stock tracking and intelligent watchlist management for iOS.',

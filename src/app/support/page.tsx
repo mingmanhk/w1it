@@ -3,6 +3,8 @@ import Image from 'next/image'
 import Container from '@/components/Container'
 import Button from '@/components/Button'
 import { Headphones, Mail, Phone, MessageCircle } from 'lucide-react'
+import DeepDive from '@/components/DeepDive';
+import { deepDives } from '@/content/deepDives';
 
 export const metadata: Metadata = {
   title: 'Support Portal | W1IT Solutions',
@@ -122,6 +124,8 @@ export default function SupportPage() {
           </div>
         </Container>
       </section>
+
+      <DeepDive content={deepDives.support} />
 
       {/* CTA Section */}
       <section className="py-20 md:py-32">

@@ -1,6 +1,8 @@
 import Button from '@/components/Button';
 import Image from 'next/image';
 import { Zap, Search, Target, TrendingUp, Users, Shield } from 'lucide-react';
+import DeepDive from '@/components/DeepDive';
+import { deepDives } from '@/content/deepDives';
 
 /**
  * W1IT Website Optimization Page - LIGHT-MODE Design System
@@ -146,6 +148,8 @@ export default function WebsiteOptimizationPage() {
           </div>
         </div>
       </section>
+
+      <DeepDive content={deepDives.websiteOptimization} />
 
       {/* CTA Section */}
       <section className="py-16 bg-surface-1">

@@ -4,6 +4,8 @@ import { Factory, Building, Rocket, Users } from 'lucide-react';
 import Button from '@/components/Button';
 import Hero from '@/components/Hero';
 import { useLanguage } from '@/components/LanguageProvider';
+import DeepDive from '@/components/DeepDive';
+import { deepDives } from '@/content/deepDives';
 
 /**
  * W1IT Industries Page - LIGHT-MODE Design System
@@ -73,6 +75,8 @@ export default function IndustriesPage() {
           </div>
         </div>
       </section>
+
+      <DeepDive content={deepDives.industries} />
 
       {/* Section / CTA */}
       <section className="py-16 bg-surface-0">

@@ -12,6 +12,8 @@ import {
   Globe,
   TrendingUp,
 } from 'lucide-react';
+import DeepDive from '@/components/DeepDive';
+import { deepDives } from '@/content/deepDives';
 
 /**
  * W1IT Cloud Solutions Page - LIGHT-MODE Design System
@@ -126,6 +128,8 @@ export default function CloudSolutionsPage() {
           </div>
         </div>
       </section>
+
+      <DeepDive content={deepDives.cloudSolutions} />
 
       {/* CTA Section */}
       <section className="py-16 bg-surface-1">

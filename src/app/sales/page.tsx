@@ -3,6 +3,8 @@ import Image from 'next/image'
 import Container from '@/components/Container'
 import Button from '@/components/Button'
 import { Users, Phone, Mail, Calendar } from 'lucide-react'
+import DeepDive from '@/components/DeepDive';
+import { deepDives } from '@/content/deepDives';
 
 export const metadata: Metadata = {
   title: 'Sales Inquiries | W1IT Solutions',
@@ -108,7 +110,7 @@ export default function SalesPage() {
                   <div>
                     <h4 className="font-heading font-bold text-neutral-900 mb-2">Discovery Call</h4>
                     <p className="text-neutral-600">
-                      We&apos;s discuss your business needs, current challenges, and goals
+                      We&apos;ll discuss your business needs, current challenges, and goals
                     </p>
                   </div>
                 </div>
@@ -150,6 +152,8 @@ export default function SalesPage() {
           </div>
         </Container>
       </section>
+
+      <DeepDive content={deepDives.sales} />
 
       {/* CTA Section */}
       <section className="py-20 md:py-32 bg-surface-0">

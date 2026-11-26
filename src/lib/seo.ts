@@ -5,6 +5,9 @@ export interface SEOConfig {
   description: string;
   keywords?: string[];
   canonical?: string;
+  /** Keep the page out of Google's index while still letting crawlers
+   * follow its links. Use for thin or off-topic pages (see apps/*). */
+  noindex?: boolean;
   openGraph?: {
     title?: string;
     description?: string;
@@ -26,6 +29,7 @@ export function generateSEO(config: SEOConfig): Metadata {
     description,
     keywords = [],
     canonical,
+    noindex = false,
     openGraph = {},
   } = config;
 
@@ -79,10 +83,10 @@ export function generateSEO(config: SEOConfig): Metadata {
       images: openGraph.images || [defaultSEO.defaultImage],
     },
     robots: {
-      index: true,
+      index: !noindex,
       follow: true,
       googleBot: {
-        index: true,
+        index: !noindex,
         follow: true,
         'max-video-preview': -1,
         'max-image-preview': 'large',

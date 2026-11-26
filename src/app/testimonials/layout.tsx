@@ -4,7 +4,7 @@ import { generateSEO } from '@/lib/seo';
 export const metadata: Metadata = generateSEO({
   title: 'Client Testimonials',
   description:
-    'What clients say about W1IT Solutions: real feedback on our managed IT services, network setup, and technical support in Seattle and beyond.',
+    'Client feedback and documented results from W1IT Solutions projects: websites, network security, backups, cloud migration and IT support.',
   canonical: '/testimonials',
 });
 

@@ -3,6 +3,8 @@
 import Button from '@/components/Button';
 import { Code, Smartphone, Zap, Globe, Search, TrendingUp } from 'lucide-react';
 import { useLanguage } from '@/components/LanguageProvider';
+import DeepDive from '@/components/DeepDive';
+import { deepDives } from '@/content/deepDives';
 
 /**
  * W1IT Website Development Page - LIGHT-MODE Design System
@@ -94,6 +96,8 @@ export default function WebsiteDevelopmentPage() {
           </div>
         </div>
       </section>
+
+      <DeepDive content={deepDives.websiteDevelopment} />
 
       {/* CTA Section */}
       <section className="py-16 bg-surface-0">

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowRight } from 'lucide-react';
+import { searchIndex } from '@/lib/searchIndex';
 
 /**
  * W1IT Testimonials Page
@@ -19,6 +21,8 @@ const testimonials = [
   },
 ];
 
+const caseStudies = searchIndex.filter((e) => e.category === 'Case Study');
+
 export default function TestimonialsPage() {
   return (
     <div className="bg-surface-0">
@@ -27,7 +31,7 @@ export default function TestimonialsPage() {
         <div className="absolute inset-0">
           <Image
             src="/images/brand/hero-graphic.webp"
-            alt="Testimonials"
+            alt=""
             fill
             className="object-cover"
             priority
@@ -105,6 +109,51 @@ export default function TestimonialsPage() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Results from our work: case studies. Previously this page held a
+          single testimonial (~84 words) and Google crawled it without
+          indexing it. The case studies below are the documented outcomes of
+          real engagements, so they belong next to client feedback. */}
+      <section className="py-16 md:py-24 bg-surface-0">
+        <div className="max-w-content mx-auto px-6">
+          <div className="max-w-3xl mx-auto text-center mb-12">
+            <h2 className="text-[28px] font-bold text-fg mb-4">More Results From Our Work</h2>
+            <p className="text-[17px] text-fg-muted leading-relaxed">
+              Client feedback tells you how a project felt. Our case studies show what was
+              actually done: the starting point, the decisions made along the way, and what
+              changed afterwards. They cover network security, backups and disaster recovery,
+              virtualization and cloud migration, private AI, IT documentation and day-to-day
+              support for small businesses.
+            </p>
+          </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {caseStudies.map((c) => (
+              <Link
+                key={c.url}
+                href={c.url}
+                className="group block bg-surface-1 hover:bg-surface-2 border border-line rounded-lg p-5 transition-colors"
+              >
+                <h3 className="font-semibold text-fg mb-2 leading-snug">{c.title}</h3>
+                <p className="text-sm text-fg-muted mb-3 leading-relaxed">{c.description}</p>
+                <span className="inline-flex items-center gap-1 text-sm font-medium text-[#2968D8] group-hover:gap-2 transition-all">
+                  Read case study <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="text-center mt-12">
+            <p className="text-[17px] text-fg-muted mb-4">
+              Worked with us? We would be glad to hear how it went.
+            </p>
+            <Link
+              href="/contact"
+              className="inline-flex items-center px-6 py-3 bg-[#2968D8] text-white font-medium rounded hover:bg-[#1f52ab] transition-colors"
+            >
+              Share Your Feedback
+            </Link>
           </div>
         </div>
       </section>

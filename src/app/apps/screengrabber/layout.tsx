@@ -16,6 +16,9 @@ export const metadata: Metadata = generateSEO({
     'productivity macOS',
   ],
   canonical: '/apps/screengrabber',
+  // Thin product stub whose real home is taskin.app; kept out of Google's
+  // index so crawl attention goes to the IT service pages.
+  noindex: true,
   openGraph: {
     title: 'ScreenGrabber - Modern macOS Screenshot App',
     description: 'Powerful screenshot app with global hotkeys and intelligent organization.',

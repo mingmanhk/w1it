@@ -85,12 +85,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }))
 
   // App pages
+  // The four individual app pages are noindexed (thin product stubs whose
+  // real home is taskin.app), so only the /apps hub is submitted.
   const appPages = [
     '/apps',
-    '/apps/contact-syncmate',
-    '/apps/deepticker',
-    '/apps/pixel-color-picker',
-    '/apps/screengrabber',
   ].map(path => ({
     url: `${baseUrl}${path}`,
     lastModified: currentDate,

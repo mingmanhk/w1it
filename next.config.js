@@ -20,6 +20,16 @@ const nextConfig = {
     ],
   },
   redirects: async () => [
+    // www.w1it.com used to serve the full site (200) and relied only on a
+    // canonical tag pointing at the apex, which Search Console reports as
+    // "Alternate page with proper canonical tag". A permanent redirect
+    // consolidates everything onto https://w1it.com.
+    {
+      source: "/:path*",
+      has: [{ type: "host", value: "www.w1it.com" }],
+      destination: "https://w1it.com/:path*",
+      permanent: true,
+    },
     { source: "/services/custom-it-solutions", destination: "/solutions/custom-it-solutions", permanent: true },
     { source: "/services/data-analytics", destination: "/solutions/data-analytics", permanent: true },
     { source: "/services/digital-transformation", destination: "/solutions/digital-transformation", permanent: true },
